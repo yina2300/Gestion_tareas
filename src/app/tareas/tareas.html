@@ -1,0 +1,114 @@
+
+<div class="container">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow"><i class="fa-solid fa-list-check"></i> Gestión</p>
+      <h2>Tareas</h2>
+      <p class="page-copy">Controla el estado de cada tarea y observa los cambios en tiempo real.</p>
+    </div>
+  </section>
+
+  <section class="card-form">
+    <div class="section-title">
+      <h3>{{ editingId ? 'Editar tarea' : 'Nueva tarea' }}</h3>
+      <span>{{ editingId ? 'Modifica los detalles de la tarea' : 'Crea una nueva tarea para el equipo' }}</span>
+    </div>
+
+    <select [(ngModel)]="proyecto_id">
+      <option value="">Seleccione un proyecto</option>
+      <option *ngFor="let proyecto of proyectos" [value]="proyecto.id">{{ proyecto.nombre }}</option>
+    </select>
+
+    <select [(ngModel)]="usuario_id">
+      <option value="">Asignar a usuario</option>
+      <option *ngFor="let usuario of usuarios" [value]="usuario.id">{{ usuario.nombre }}</option>
+    </select>
+
+    <input [(ngModel)]="titulo" placeholder="Título de la tarea">
+    <input [(ngModel)]="descripcion" placeholder="Descripción">
+
+    <select [(ngModel)]="prioridad">
+      <option value="Alta">Alta</option>
+      <option value="Media">Media</option>
+      <option value="Baja">Baja</option>
+    </select>
+
+    <select [(ngModel)]="estado">
+      <option value="Pendiente">Pendiente</option>
+      <option value="En Progreso">En Progreso</option>
+      <option value="Completada">Completada</option>
+    </select>
+
+    <input type="date" [(ngModel)]="fecha_limite">
+
+    <div class="actions">
+      <button (click)="guardarTarea()">{{ editingId ? 'Actualizar tarea' : 'Guardar tarea' }}</button>
+      <button *ngIf="editingId" (click)="cancelarEdicion()" class="secondary">Cancelar</button>
+    </div>
+  </section>
+
+  <section class="card-form filters">
+    <div class="section-title">
+      <h3>Filtrar tareas</h3>
+      <span>Encuentra lo que necesitas rápido</span>
+    </div>
+
+    <select [(ngModel)]="filtroEstado" (change)="filtrarEstado()">
+      <option value="">Todos</option>
+      <option>Pendiente</option>
+      <option>En Progreso</option>
+      <option>Completada</option>
+    </select>
+
+    <select [(ngModel)]="filtroPrioridad" (change)="filtrarPrioridad()">
+      <option value="">Todas prioridades</option>
+      <option>Alta</option>
+      <option>Media</option>
+      <option>Baja</option>
+    </select>
+
+    <select [(ngModel)]="filtroUsuario" (change)="filtrarUsuario()">
+      <option value="">Todos los usuarios</option>
+      <option *ngFor="let usuario of usuarios" [value]="usuario.id">{{ usuario.nombre }}</option>
+    </select>
+
+    <input type="date" [(ngModel)]="filtroFecha" (change)="filtrarFecha()" placeholder="Filtrar por fecha límite">
+  </section>
+
+  <section class="table-card">
+    <div class="section-title">
+      <h3>Listado de tareas</h3>
+      <span>Se sincroniza automáticamente con Firestore</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Proyecto</th>
+          <th>Título</th>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th>Fecha límite</th>
+          <th>Usuario</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tarea of tareas">
+          <td>{{ tarea.proyecto?.nombre }}</td>
+          <td>{{ tarea.titulo }}</td>
+          <td>{{ tarea.estado }}</td>
+          <td>{{ tarea.prioridad }}</td>
+          <td>{{ tarea.fecha_limite }}</td>
+          <td>{{ tarea.usuario?.nombre || 'Sin usuario' }}</td>
+          <td>
+            <div class="actions-inline">
+              <button (click)="editarTarea(tarea)">Editar</button>
+              <button (click)="eliminarTarea(tarea.id)" class="secondary">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

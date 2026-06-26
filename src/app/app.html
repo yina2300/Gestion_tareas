@@ -1,0 +1,18 @@
+<div class="app-shell">
+  <header *ngIf="isAuthenticated$ | async" class="topbar">
+    <div class="brand"><i class="fa-solid fa-layer-group"></i> Gestor de Tareas</div>
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+      <a routerLink="/proyectos" routerLinkActive="active"><i class="fa-solid fa-folder-open"></i> Proyectos</a>
+      <a routerLink="/tareas" routerLinkActive="active"><i class="fa-solid fa-list-check"></i> Tareas</a>
+      <a *ngIf="isAdmin" routerLink="/usuarios" routerLinkActive="active"><i class="fa-solid fa-users"></i> Usuarios</a>
+      <button class="logout-button" (click)="logout()" [disabled]="isLoggingOut">
+        <i class="fa-solid fa-right-from-bracket"></i> {{ isLoggingOut ? 'Cerrando...' : 'Cerrar sesión' }}
+      </button>
+    </nav>
+  </header>
+  <main class="container">
+    <router-outlet></router-outlet>
+  </main>
+  <app-notification></app-notification>
+</div>

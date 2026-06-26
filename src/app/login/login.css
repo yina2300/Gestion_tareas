@@ -1,0 +1,74 @@
+.login-container {
+  max-width: 440px;
+  margin: 80px auto;
+  padding: 36px 34px;
+  background: linear-gradient(135deg, #fff7fb 0%, #ffffff 100%);
+  border: 1px solid rgba(240, 151, 191, 0.2);
+  border-radius: 30px;
+  box-shadow: 0 26px 64px rgba(202, 128, 164, 0.16);
+}
+
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f6c0d5, #f7d9e6);
+  color: #b4577b;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.login-container h2 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  color: #a84f74;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: #8a7080;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(202, 128, 164, 0.2);
+  background: #fff;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f2a6c4, #ea87b1);
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 16px;
+  margin-top: 10px;
+}
+
+.login-container button:hover {
+  filter: brightness(1.03);
+}
+
+.link-section {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.link-button {
+  display: inline-block;
+  margin-top: 10px;
+  color: #c56a94;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: #a84f74;
+}

@@ -1,0 +1,13 @@
+<div class="login-container">
+  <div class="brand-badge"><i class="fa-solid fa-user-plus"></i></div>
+  <h2>Crear cuenta</h2>
+  <p class="subtitle">Únete y empieza a organizar tu trabajo con una experiencia más bonita.</p>
+
+  <input type="text" [(ngModel)]="nombre" placeholder="Nombre">
+  <input type="email" [(ngModel)]="email" placeholder="Correo electrónico">
+  <input type="password" [(ngModel)]="password" placeholder="Contraseña">
+
+  <button (click)="registrarse()">
+    <i class="fa-solid fa-check"></i> Registrarse
+  </button>
+</div>

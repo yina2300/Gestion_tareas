@@ -1,0 +1,64 @@
+
+<div class="container">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow"><i class="fa-solid fa-folder-open"></i> Gestión</p>
+      <h2>Proyectos</h2>
+      <p class="page-copy">Organiza los proyectos del equipo y mantén actualizada su información en tiempo real.</p>
+    </div>
+  </section>
+
+  <section class="card-form">
+    <div class="section-title">
+      <h3>{{ editingId ? 'Editar proyecto' : 'Nuevo proyecto' }}</h3>
+      <span>{{ editingId ? 'Actualiza los datos del proyecto' : 'Crea un nuevo proyecto' }}</span>
+    </div>
+
+    <input [(ngModel)]="nombre" placeholder="Nombre del proyecto">
+    <input [(ngModel)]="descripcion" placeholder="Descripción">
+
+    <label for="fecha_inicio">Fecha de inicio</label>
+    <input id="fecha_inicio" type="date" [(ngModel)]="fecha_inicio" title="Fecha de inicio del proyecto" aria-label="Fecha de inicio">
+
+    <label for="fecha_fin">Fecha límite</label>
+    <input id="fecha_fin" type="date" [(ngModel)]="fecha_fin" title="Fecha límite o fin del proyecto" aria-label="Fecha límite">
+
+    <div class="actions">
+      <button (click)="guardarProyecto()">{{ editingId ? 'Actualizar proyecto' : 'Guardar proyecto' }}</button>
+      <button *ngIf="editingId" (click)="cancelarEdicion()" class="secondary">Cancelar</button>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="section-title">
+      <h3>Lista de proyectos</h3>
+      <span>Los cambios aparecen automáticamente</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let proyecto of proyectos">
+          <td>{{ proyecto.nombre }}</td>
+          <td>{{ proyecto.descripcion }}</td>
+          <td>{{ proyecto.fecha_inicio }}</td>
+          <td>{{ proyecto.fecha_fin }}</td>
+          <td>
+            <div class="actions-inline">
+              <button (click)="editarProyecto(proyecto)">Editar</button>
+              <button (click)="eliminarProyecto(proyecto.id)" class="secondary">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

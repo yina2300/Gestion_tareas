@@ -1,0 +1,89 @@
+
+<div class="dashboard">
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><i class="fa-solid fa-chart-line"></i> Panel principal</p>
+      <h2>{{ userName }}</h2>
+      <p class="hero-text">
+        {{ isAdmin ? 'Aquí tienes el resumen general del equipo y del avance del trabajo.' : 'Revisa tus tareas asignadas y mantente al día con lo que tienes pendiente.' }}
+      </p>
+    </div>
+  </section>
+
+  <p class="loading-state" *ngIf="isLoading">Cargando resumen...</p>
+  <p class="error-state" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <ng-container *ngIf="isAdmin; else usuarioView">
+    <div class="cards">
+      <div class="card accent-blue">
+        <h3><i class="fa-solid fa-folder-open"></i> Total Proyectos</h3>
+        <p>{{totalProyectos}}</p>
+      </div>
+
+      <div class="card accent-green">
+        <h3><i class="fa-solid fa-list-check"></i> Total Tareas</h3>
+        <p>{{totalTareas}}</p>
+      </div>
+
+      <div class="card accent-yellow">
+        <h3>Pendientes</h3>
+        <p>{{pendientes}}</p>
+      </div>
+
+      <div class="card accent-orange">
+        <h3>En Progreso</h3>
+        <p>{{progreso}}</p>
+      </div>
+
+      <div class="card accent-purple">
+        <h3>Completadas</h3>
+        <p>{{completadas}}</p>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #usuarioView>
+    <div class="cards">
+      <div class="card accent-blue">
+        <h3><i class="fa-solid fa-star"></i> Mis tareas</h3>
+        <p>{{totalTareas}}</p>
+      </div>
+
+      <div class="card accent-yellow">
+        <h3>Pendientes</h3>
+        <p>{{pendientes}}</p>
+      </div>
+
+      <div class="card accent-orange">
+        <h3>En Progreso</h3>
+        <p>{{progreso}}</p>
+      </div>
+
+      <div class="card accent-purple">
+        <h3>Completadas</h3>
+        <p>{{completadas}}</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3><i class="fa-solid fa-bolt"></i> Tareas recientes</h3>
+        <span>{{ tareasUsuario.length ? 'Próximas por revisar' : 'Sin tareas asignadas' }}</span>
+      </div>
+
+      <ul class="task-list" *ngIf="tareasUsuario.length; else emptyState">
+        <li *ngFor="let tarea of tareasUsuario">
+          <div>
+            <strong>{{ tarea.titulo }}</strong>
+            <p>{{ tarea.descripcion || 'Sin descripción' }}</p>
+          </div>
+          <span class="task-badge">{{ tarea.estado }}</span>
+        </li>
+      </ul>
+
+      <ng-template #emptyState>
+        <p class="empty-state">Todavía no tienes tareas asignadas. ¡Buen momento para descansar o revisar el backlog!</p>
+      </ng-template>
+    </section>
+  </ng-template>
+</div>

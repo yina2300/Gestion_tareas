@@ -1,0 +1,66 @@
+
+<div class="container">
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow"><i class="fa-solid fa-users"></i> Equipo</p>
+      <h2>Usuarios</h2>
+      <p class="page-copy">Consulta los miembros del equipo y las tareas asignadas en tiempo real.</p>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="section-title">
+      <h3>Usuarios registrados</h3>
+      <span>La lista se actualiza automáticamente</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let usuario of usuarios">
+          <td>{{ usuario.nombre }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>{{ usuario.rol }}</td>
+          <td>
+            <button (click)="verTareasUsuario(usuario)">Ver tareas</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="table-card" *ngIf="selectedUser">
+    <div class="section-title">
+      <h3>Tareas asignadas a {{ selectedUser.nombre }}</h3>
+      <span>{{ tareasUsuario.length ? 'Actualizadas al instante' : 'Sin tareas asignadas' }}</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Proyecto</th>
+          <th>Título</th>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th>Fecha límite</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tarea of tareasUsuario">
+          <td>{{ tarea.proyecto?.nombre }}</td>
+          <td>{{ tarea.titulo }}</td>
+          <td>{{ tarea.estado }}</td>
+          <td>{{ tarea.prioridad }}</td>
+          <td>{{ tarea.fecha_limite }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

@@ -1,0 +1,88 @@
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff7fb 0%, #fffdfd 45%, #fff2f8 100%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(240, 151, 191, 0.2);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #c96b95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #6f5a6f;
+  padding: 10px 14px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(135deg, #ffdce8, #fce7f3);
+  color: #a44b75;
+}
+
+.logout-button {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #f2a8c6, #e78eb6);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  transform: translateY(-1px);
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 22px 42px;
+}
+
+.page-title {
+  margin-bottom: 22px;
+  color: #9a5670;
+}
+
+.page-note {
+  margin-bottom: 28px;
+  color: #8a7080;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+}

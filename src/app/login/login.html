@@ -1,0 +1,23 @@
+<div class="login-container">
+  <div class="brand-badge"><i class="fa-solid fa-layer-group"></i></div>
+  <h2>Gestor de Tareas</h2>
+  <p class="subtitle">Tu espacio para organizar el trabajo con calma y estilo.</p>
+
+  <section class="auth-section">
+    <h3><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</h3>
+
+    <form (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+      <input type="email" name="email" [(ngModel)]="loginEmail" placeholder="Correo electrónico" required email>
+      <input type="password" name="password" [(ngModel)]="loginPassword" placeholder="Contraseña" required>
+
+      <button type="submit" [disabled]="loginForm.invalid || isLoading">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> {{ isLoading ? 'Ingresando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="auth-section link-section">
+    <h3>¿No tienes cuenta?</h3>
+    <a class="link-button" routerLink="/register"><i class="fa-solid fa-user-plus"></i> Registrarse</a>
+  </section>
+</div>
